@@ -148,6 +148,12 @@
     background-color:#ec8076;
     transition:background-color 150ms ease-out
     }
+
+    .ctabutton:hover {
+    background-color:#ec8076;
+    transition:background-color 150ms ease-out
+    }
+    
     
     .navbutton i {
     position:absolute;

@@ -1,0 +1,275 @@
+.jumbotron{
+    background-image: url("../../Resources/Generic Landing Page/LPResources/LPCoverPhoto.webp");
+}
+
+.jumbocard{
+    width: 33%;
+    padding: 1.5rem 1.5rem;
+}
+
+.care-insurance{
+    font-size: 1.2rem;
+    margin: 0;
+    padding-bottom: .5rem;
+    text-align: center;
+}
+
+.cardh1{
+    margin: .5rem auto;
+    color:#f05e4f;
+    width: 90%;
+}
+
+.contactus{
+    width: 50%;
+}
+
+.care-timeslp {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    padding: .25rem 0;
+}
+
+.care-time-lp h3{
+    font-size: 1.2rem;
+}
+
+.caretypes-title{
+    padding: 0;
+}
+
+.care-time-lp svg {
+    width: 11%;
+    fill: #f05e4f;
+}
+
+.care-time-lp {
+    margin: 0;
+    width: 32%;
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.descrip{
+    display: flex;
+    text-align: start;
+    width: 57%;
+    margin: 3rem auto 11rem auto;
+}
+
+.indexh1{
+    text-align: start;
+}
+
+.leftmap p{
+    text-align: start;
+    width: 77%;
+}
+
+.leftmap{
+    width: 70%;
+    display: flex;
+    flex-direction: column;
+    align-content: center;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.lamap{
+    width: 32%;
+}
+
+.ziplookup{
+    margin-top: 1.5rem;
+}
+
+.zipsect{
+    display: flex;
+    flex-direction: column;
+}
+
+.ctabutton .navbutton{
+    background-color: transparent;
+}
+
+.accolades2 {
+    margin: 9rem auto 8rem auto;
+}
+
+ @media only screen and (min-width: 1025px) and (max-width: 1336px) {
+    
+    .care-time-lp {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .care-time-lp h3 {
+        margin-block-start: .5rem;
+    }
+
+    .care-time-lp svg {
+    width: 16%;
+    }
+
+    .cardh1 {
+    margin: 1rem auto;
+    }
+
+    .care-timeslp{
+        padding: .75rem 0 .1rem 0;
+        align-items: flex-end;
+    }
+
+     .neighborjumbo{
+        background-position-x: -24rem;
+
+ }
+
+}
+
+  @media only screen and (min-width: 1025px) and (max-width: 1190px) {
+
+    .jumbocard {
+    width: 38%;
+    padding: 1.5rem 1.5rem;
+}
+
+  }
+
+ @media only screen and (min-width: 481px) and (max-width: 1024px) {
+
+    .ctah3{
+        font-size: 1.1rem;
+    }
+
+    .ctabutton{
+        padding: .75rem;
+    }
+
+    .ctabutton a{
+        font-size: 1rem;
+    }
+
+    .leftmap p{
+        max-width: 75%;
+    }
+
+    .jumbocard{
+        width: 80%;
+    }
+
+ }
+
+@media only screen and (max-width: 1024px) {
+
+    .lamap{
+        display: none;
+    }
+
+    .descrip{
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+        margin: 1rem auto 9rem auto;
+    }
+
+    .descrip p{
+        text-align: center;
+    }
+
+    .indexh1{
+        text-align: center;
+    }
+
+    .miniabout{
+        flex-direction: column-reverse;
+    }
+
+    .aboutimg{
+        margin: 3rem auto 0;
+    }
+
+}
+
+
+
+    @media only screen and (min-width: 481px) and (max-width: 1024px) and (orientation: portrait) {
+    .cardh1 {
+        font-size: 1.6rem;
+    }
+
+}    
+
+@media only screen and (max-width: 480px) {
+
+    .leftmap{
+            width: 80%;
+    }
+
+    .jumbocard{
+        width: 84%;
+    }
+
+    .care-time-lp {
+    margin: 0;
+    width: 32%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+.care-time-lp svg {
+    width: 21%;
+}
+
+.care-timeslp{
+    padding: 1.25rem 0 .25 0;
+}
+
+.care-time-lp h3 {
+    text-align: center;
+    font-size: 1rem;
+}
+
+}
+
+@media only screen and (max-width: 376px) {
+
+    .cardh1 {
+        font-size: 1.3rem;
+    }
+
+    .care-insurance {
+    font-size: .9rem;
+    }
+
+    .jumbotron a{
+        padding: .75rem 1.5rem;
+        font-size: 1rem;
+    }
+
+    .care-time-lp{
+        justify-content: flex-end;
+    }
+
+    .care-timeslp {
+        padding: .25rem 0 0 0;
+    }
+
+    .care-time-lp h3{
+        font-size: .9rem;
+    }
+
+    .neighborjumbo{
+        background-position-x: -33rem;
+        background-position-y: -1.5rem;
+    }
+
+    .jumbotron a {
+    margin: .5rem auto 0 auto;
+}
+
+}
