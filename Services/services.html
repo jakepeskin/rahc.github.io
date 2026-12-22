@@ -30,59 +30,21 @@
     <meta name="theme-color" content="#ffffff">
   </head>
 
-  <header>
-    <div class="menu desktop">
-        <a class="logoa" href="../index.html"><img alt="Desktop Logo" class="logo desktop" src="../Resources/RACH%20Logos/Logo_Adjusted_Large.png"/></a>
-        <ul class="nav">
-            <li class="navitem"><a href="../index.html">Home</a></li>
-            <li class="navitem"><a href="../About/about.html">About</a></li>
-            <li class="navitem"><a href="../Services/services.html">Services</a></li>
-            <li class="navitem"><a href="../Employment/employment.html">Employment</a></li>
-            <li class="navitem"><a href="https://rosesagencyhomecare.blog/">Wellness Blogs</a></li>
-            <li class="navitem"><a href="../Contact_Us/contactus.html">Contact Us</a></li>
-        </ul>
-        <div class="navbuttonint">
-        <a href="tel:323-937-3022" class="navbutton">
-            <i class="fa-solid fa-phone-volume fa-xl"></i>
-            <p>(323) 937-3022</p>
-        </a>
-        </div>
-    </div>
-    
-
-    <div class="menu tablet-mobile">
-        <div class="dropdown">
-            <button onclick="myFunction()" class="dropbtn"><i class="fa-solid fa-bars fa-xl" style="pointer-events: none;" ></i></button>
-            <div id="myDropdown" class="dropdown-content">
-              <a href="../index.html">Home</a>
-              <a href="../About/about.html">About</a>
-              <a href="../Services/services.html">Services</a>
-              <a href="../Employment/employment.html">Employment</a>
-              <a href="https://rosesagencyhomecare.blog/">Wellness Blogs</a>
-              <a href="../Contact_Us/contactus.html">Contact Us</a>
-            </div>
-          </div>
-          <a class="logoa" href="../index.html"><img alt="Mobile Logo" class="logo tablet-mobile" src="../Resources/RACH%20Logos/Logo_Adjusted_Large.png"/></a>
-          <a class="topphone" href="tel:323-937-3022"><i class="fa-solid fa-phone-volume fa-lg greenphone"></i></a>
-    </div>
+  <div id="header-placeholder"></div>
     <script>
-    function myFunction() {
-        document.getElementById("myDropdown").classList.toggle("show");
-      }
-      window.onclick = function(event) {
-        if (!event.target.matches('.dropbtn')) {
-          var dropdowns = document.getElementsByClassName("dropdown-content");
-          var i;
-          for (i = 0; i < dropdowns.length; i++) {
-            var openDropdown = dropdowns[i];
-            if (openDropdown.classList.contains('show')) {
-              openDropdown.classList.remove('show');
+        fetch('../indexcomponents/header.html')
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Could not load header');
             }
-          }
-        }
-      }
+            return response.text();
+        })
+        .then(data => {
+            document.getElementById('header-placeholder').innerHTML = data;
+        })
+        .catch(error => console.error('Header loading failed:', error));
     </script>
-</header>
+<body>
 
 <body>
 
@@ -421,7 +383,7 @@
 
 <txr-sms-chat accountid="16900" chatid="4aa32de4-2d8b-4232-afbb-a8583639ea15"></txr-sms-chat> <script type="text/javascript" charset="UTF-8" src="https://fs.textrequest.com/sms-chat/main.bundle.js" defer></script>
 
-    </body>
+</body>
     
 <div id="footer-placeholder"></div>
 
