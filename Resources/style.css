@@ -1027,6 +1027,14 @@
     header a {
     font-size:.8rem
     }
+
+    .navbutton p{
+        font-size: .9rem
+    }
+
+   .navbutton {
+        padding: .05rem .1rem;
+    }
     
     .navbutton h2 {
     font-size:.9rem
