@@ -28,20 +28,55 @@
     <meta name="theme-color" content="#ffffff">
   </head>
 
-  <div id="header-placeholder"></div>
-    <script>
-        fetch('../../indexcomponents/header.html')
-        .then(response => {
-            if (!response.ok) {
-                throw new Error('Could not load header');
+ <div id="header-placeholder"></div>
+
+<script>
+fetch('/indexcomponents/header.html')
+    .then(response => {
+        if (!response.ok) {
+            throw new Error('Could not load header');
+        }
+        return response.text();
+    })
+    .then(data => {
+        const headerPlaceholder = document.getElementById('header-placeholder');
+
+        headerPlaceholder.innerHTML = data;
+
+        // Expandable mobile menu
+        const dropdown = headerPlaceholder.querySelector('#myDropdown');
+        const dropbtn = headerPlaceholder.querySelector('.dropbtn');
+
+        dropbtn.addEventListener('click', function(event) {
+            event.stopPropagation();
+
+            dropdown.classList.toggle('show');
+
+            dropbtn.setAttribute(
+                'aria-expanded',
+                dropdown.classList.contains('show')
+            );
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', function(event) {
+            if (!headerPlaceholder.contains(event.target)) {
+                dropdown.classList.remove('show');
+                dropbtn.setAttribute('aria-expanded', 'false');
             }
-            return response.text();
-        })
-        .then(data => {
-            document.getElementById('header-placeholder').innerHTML = data;
-        })
-        .catch(error => console.error('Header loading failed:', error));
-    </script>
+        });
+
+        // Close menu when clicking a navigation link
+        dropdown.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', function() {
+                dropdown.classList.remove('show');
+                dropbtn.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+    })
+    .catch(error => console.error('Header loading failed:', error));
+</script>
 <body>
 
 <div class="jumbotron neighborjumbo">

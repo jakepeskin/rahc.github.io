@@ -29,58 +29,56 @@
     <meta name="theme-color" content="#ffffff">
   </head>
 
-  <header>
-    <div class="menu desktop">
-        <a class="logoa" href="index.html"><img class="logo desktop" src="Resources/RACH%20Logos/Logo_Adjusted_Large.png"/></a>
-        <ul class="nav">
-            <li class="navitem"><a href="index.html">Home</a></li>
-            <li class="navitem"><a href="About/about.html">About</a></li>
-            <li class="navitem"><a href="Services/services.html">Services</a></li>
-            <li class="navitem"><a href="Employment/employment.html">Employment</a></li>
-            <li class="navitem"><a href="https://rosesagencyhomecare.blog/">Wellness Blogs</a></li>
-            <li class="navitem"><a href="Contact_Us/contactus.html">Contact Us</a></li>
-        </ul>
-        <div class="navbuttonint">
-        <a href="tel:323-937-3022" class="navbutton">
-            <i class="fa-solid fa-phone-volume fa-xl"></i>
-            <p>(323) 937-3022</p>
-        </a>
-        </div>
-    </div>
-    
+<div id="header-placeholder"></div>
 
-    <div class="menu tablet-mobile">
-        <div class="dropdown">
-            <button onclick="myFunction()" class="dropbtn"><i class="fa-solid fa-bars fa-xl" style="pointer-events: none;" ></i></button>
-            <div id="myDropdown" class="dropdown-content">
-              <a href="index.html">Home</a>
-              <a href="About/about.html">About</a>
-              <a href="Services/services.html">Services</a>
-              <a href="Employment/employment.html">Employment</a>
-              <a href="https://rosesagencyhomecare.blog/">Wellness Blogs</a>
-              <a href="Contact_Us/contactus.html">Contact Us</a>
-            </div>
-          </div>
-          <a class="logoa" href="index.html"><img class="logo tablet-mobile" src="Resources/RACH%20Logos/Logo_Adjusted_Large.png"/></a>
-          <a class="topphone" href="tel:323-937-3022"><i class="fa-solid fa-phone-volume fa-lg greenphone"></i></a>
-    </div>
-    <script>
-    function myFunction() {
-        document.getElementById("myDropdown").classList.toggle("show");
-      }
-      window.onclick = function(event) {
-        if (!event.target.matches('.dropbtn')) {
-          var dropdowns = document.getElementsByClassName("dropdown-content");
-          var i;
-          for (i = 0; i < dropdowns.length; i++) {
-            var openDropdown = dropdowns[i];
-            if (openDropdown.classList.contains('show')) {
-              openDropdown.classList.remove('show');
-            }
-          }
+<script>
+fetch('/indexcomponents/header.html')
+    .then(response => {
+        if (!response.ok) {
+            throw new Error('Could not load header');
         }
-      }
-    </script>
+        return response.text();
+    })
+    .then(data => {
+        const headerPlaceholder = document.getElementById('header-placeholder');
+
+        headerPlaceholder.innerHTML = data;
+
+        // Expandable mobile menu
+        const dropdown = headerPlaceholder.querySelector('#myDropdown');
+        const dropbtn = headerPlaceholder.querySelector('.dropbtn');
+
+        dropbtn.addEventListener('click', function(event) {
+            event.stopPropagation();
+
+            dropdown.classList.toggle('show');
+
+            dropbtn.setAttribute(
+                'aria-expanded',
+                dropdown.classList.contains('show')
+            );
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', function(event) {
+            if (!headerPlaceholder.contains(event.target)) {
+                dropdown.classList.remove('show');
+                dropbtn.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        // Close menu when clicking a navigation link
+        dropdown.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', function() {
+                dropdown.classList.remove('show');
+                dropbtn.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+    })
+    .catch(error => console.error('Header loading failed:', error));
+</script>
+
 </header>
 
 <div class="jumbotron neighborjumbo">
