@@ -1625,11 +1625,7 @@
     width:100%
     }
     
-    .DLs {
-    flex-direction:column;
-    align-items:center;
-    gap:2.5rem
-    }
+  
     
     .accolades2 {
     padding: 2.5rem;
